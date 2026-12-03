@@ -134,7 +134,7 @@
     this.classList.remove('open');
     if (a === 'top') { if (location.hash) { location.hash = ''; } window.scrollTo(0, 0); }
     else if (a === 'upd') { appForceUpdate(); }
-    else if (a === 'uraoff') { if (confirm('裏モードをやめますか？\n（ごみ収集アプリとの連動が止まります）')) { try { localStorage.removeItem('gomi_admin_nav'); } catch (x) {} location.reload(); } }
+    else if (a === 'uraoff') { if (confirm('裏モードをやめますか？\n（ごみ収集アプリとの連動が止まります）')) { try { localStorage.removeItem('gomi_admin_nav'); } catch (x) {} location.href = '/gomi-app/'; } }
   };
   document.addEventListener('click', function(e){ if (!e.target.closest('#menu') && !e.target.closest('#bMenu')) document.getElementById('menu').classList.remove('open'); });
 
