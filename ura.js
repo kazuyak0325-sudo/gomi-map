@@ -4,7 +4,14 @@
 (function () {
   if (window.__uraLoaded) return; window.__uraLoaded = true;
   var KEY = 'gomi_admin_nav';
-  function isOn() { try { var v = localStorage.getItem(KEY), d = new Date(), t = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); return v === '1' || v === t; } catch (e) { return false; } }
+  // ナビ単体で開いた場合は、いつも明るいまま。ごみ収集アプリから開いたときだけ(そのタブの間は)暗くする
+  function fromApp() {
+    try {
+      if ((document.referrer || '').indexOf('/gomi-app/') >= 0) sessionStorage.setItem('gomi_navi_from_app', '1');
+      return sessionStorage.getItem('gomi_navi_from_app') === '1';
+    } catch (e) { return false; }
+  }
+  function isOn() { if (!fromApp()) return false; try { var v = localStorage.getItem(KEY), d = new Date(), t = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); return v === '1' || v === t; } catch (e) { return false; } }
 
   var BASE = '#26262b', PANEL = '#34343c', SOFT = '#3f3f49', LINE = '#55555f', TEXT = '#f0f0f2', MUTED = '#bcbcc6';
   var EXEMPT = '.leaflet-container, #ynb';   // 地図(道や目印が読めるように)と、はい/いいえの画面はそのまま
