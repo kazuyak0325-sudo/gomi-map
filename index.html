@@ -124,6 +124,32 @@
       .catch(function(){ alert('管理ツールが起動していません。\n\n事務所PCで、作業フォルダの「ステーション地図 管理ツール」をダブルクリックして起動してから、もう一度押してください。\n（スマホ・タブレットでは使えません）'); });
   }
   document.getElementById('adm').onclick = openAdmin;
+  // 「裏モードをやめますか？ はい／いいえ」。ごみ収集アプリと同じ、昔のゲーム風の画面（ドット文字はアプリ側のものを使う）
+  function askYesNo(msg, onYes){
+    if (!document.getElementById('retroCss')) {
+      var P = 'polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px))';
+      var st = document.createElement('style'); st.id = 'retroCss';
+      st.textContent = '@font-face{font-family:"DotGothic16";src:url("/gomi-app/DotGothic16-Regular.ttf") format("truetype");font-display:block}'
+        + '.rt{font-family:"DotGothic16","MS Gothic","Osaka-Mono",monospace;color:#fff;-webkit-font-smoothing:none;font-smooth:never;text-rendering:optimizeSpeed;-webkit-user-select:none;user-select:none}'
+        + '.rtb{position:relative;background:#fff;padding:4px;clip-path:' + P + '}.rtb>.in{background:#000;position:relative}'
+        + '#ynb{position:fixed;inset:0;z-index:5000;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;padding:12px}'
+        + '#ynb .rtb{width:min(92vw,440px)}#ynb .in{padding:24px 26px;text-align:center}'
+        + '#ynb .q{font-size:clamp(20px,5vw,26px);line-height:1.7;margin-bottom:20px}#ynb .ch{display:flex;justify-content:center;gap:44px;font-size:clamp(20px,5vw,26px)}'
+        + '#ynb .ch div{position:relative;padding:6px 16px;cursor:pointer}#ynb .ch div:active{background:#444}#ynb .ch div.on::before{content:"▶";position:absolute;left:-.4em;top:50%;transform:translateY(-50%);font-size:.7em}';
+      document.head.appendChild(st);
+      try { document.fonts.load('20px "DotGothic16"'); } catch (e) {}
+    }
+    var ov = document.createElement('div'); ov.id = 'ynb'; ov.className = 'rt';
+    ov.innerHTML = '<div class="rtb"><div class="in"><div class="q">' + msg + '</div><div class="ch"><div data-y="1">はい</div><div data-y="0">いいえ</div></div></div></div>';
+    document.body.appendChild(ov);
+    ov.addEventListener('click', function(e){
+      e.stopPropagation();
+      var t = e.target.closest('[data-y]'); if (!t) return;
+      t.classList.add('on');
+      var yes = t.getAttribute('data-y') === '1';
+      setTimeout(function(){ ov.remove(); if (yes) onYes(); }, 200);
+    });
+  }
   function renderAppMenu(){
     var el = document.getElementById('menu');
     el.innerHTML = '<button data-act="top">🏠 トップに戻る</button><button data-act="upd">🔄 最新版に更新</button>' + (ADM ? '<button data-act="uraoff">🔓 裏モードを終了</button>' : '') + '<div class="ver">バージョン ' + (typeof APP_VERSION !== 'undefined' ? APP_VERSION : '-') + '</div>';
@@ -134,7 +160,7 @@
     this.classList.remove('open');
     if (a === 'top') { if (location.hash) { location.hash = ''; } window.scrollTo(0, 0); }
     else if (a === 'upd') { appForceUpdate(); }
-    else if (a === 'uraoff') { if (confirm('裏モードをやめますか？\n（ごみ収集アプリとの連動が止まります）')) { try { localStorage.removeItem('gomi_admin_nav'); } catch (x) {} location.href = '/gomi-app/'; } }
+    else if (a === 'uraoff') { askYesNo('裏モードを<br>やめますか？', function(){ try { localStorage.removeItem('gomi_admin_nav'); } catch (x) {} location.href = '/gomi-app/'; }); }
   };
   document.addEventListener('click', function(e){ if (!e.target.closest('#menu') && !e.target.closest('#bMenu')) document.getElementById('menu').classList.remove('open'); });
 
