@@ -10,6 +10,16 @@ function appForceUpdate() {
     location.href = u + (u.indexOf('?') >= 0 ? '&' : '?') + '_u=' + Date.now() + (location.hash || '');
   });
 }
+// ごみ収集アプリから開いて、裏モードのときは、「トップに戻る」でごみ収集アプリのトップへ戻る(ナビ単体は、ナビのトップ)
+function gomiNoteFrom() { try { if ((document.referrer || '').indexOf('/gomi-app/') >= 0) sessionStorage.setItem('gomi_navi_from_app', '1'); } catch (e) {} }
+gomiNoteFrom();
+function gomiGoAppTop() {
+  try {
+    var v = localStorage.getItem('gomi_admin_nav'), d = new Date(), t = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+    if ((v === '1' || v === t) && sessionStorage.getItem('gomi_navi_from_app') === '1') { location.href = '/gomi-app/'; return true; }
+  } catch (e) {}
+  return false;
+}
 // 全画面ボタン（タブレット・パソコンだけ。☰の左に出す）。下のタスクバーや上の時計の帯を隠して、地図を広くする。対応していない端末(iPhone)では出さない
 (function () {
   var menu = document.getElementById('bMenu'), root = document.documentElement;

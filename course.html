@@ -337,7 +337,7 @@
     else if (b.getAttribute('data-act') === 'app') { location.href = '/gomi-app/' + cid.replace('-', '/') + '/?plain=1'; return; }
     else if (b.getAttribute('data-act') === 'apptop') { location.href = '/gomi-app/'; return; }
     else if (b.getAttribute('data-act') === 'upd') { menuEl.classList.remove('open'); appForceUpdate(); return; }
-    else if (b.getAttribute('data-act') === 'home') { location.href = 'index.html'; return; }
+    else if (b.getAttribute('data-act') === 'home') { if (!gomiGoAppTop()) location.href = 'index.html'; return; }
     menuEl.classList.remove('open');
   };
   map.on('click', function(){ menuEl.classList.remove('open'); document.getElementById('sheet').classList.remove('open'); });

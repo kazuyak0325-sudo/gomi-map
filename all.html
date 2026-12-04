@@ -193,7 +193,7 @@
   document.getElementById('menu').onclick = function(e){
     var b = e.target.closest('button'); if (!b) return; var a = b.getAttribute('data-act');
     this.classList.remove('open');
-    if (a === 'top') { location.href = 'index.html'; }
+    if (a === 'top') { if (!gomiGoAppTop()) location.href = 'index.html'; }
     else if (a === 'upd') { appForceUpdate(); }
   };
   document.addEventListener('click', function(e){ if (!e.target.closest('#menu') && !e.target.closest('#bMenu')) document.getElementById('menu').classList.remove('open'); });
